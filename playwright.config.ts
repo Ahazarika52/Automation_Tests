@@ -5,10 +5,18 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: 'html',
   use: {
-    baseURL: 'https://automationexercise.com',
+    //
     headless: !!process.env.CI,
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [{
+    name : 'saucedemo',
+    testDir: './tests/saucedemo',
+    use: {
+      baseURL: 'https://www.saucedemo.com/',
+      ...devices['Desktop Chrome'],
+    },
+  }]
 });
+ 
